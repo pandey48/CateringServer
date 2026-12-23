@@ -16,10 +16,6 @@ const ingredientSchema = new mongoose.Schema({
   quantityText: {
     type: String,
   },
-  needsVerification: {
-    type: Boolean,
-    default: false,
-  },
   unit: {
     type: String,
     required: true,

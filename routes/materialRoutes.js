@@ -18,7 +18,7 @@ router.get("/:id", async (req, res) => {
     const material = [];
 
     booking.menuItems.forEach((menu) => {
-      menu.ingredients.filter((item) => !item.needsVerification).forEach((item) => {
+      menu.ingredients.forEach((item) => {
         material.push({
           dish: menu.dishName,
           category: item.category,
