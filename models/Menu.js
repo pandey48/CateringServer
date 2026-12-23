@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const ingredientSchema = new mongoose.Schema({
   category: {
     type: String,
-    required: true,
+    required: false,
   },
   name: {
     type: String,
@@ -12,6 +12,13 @@ const ingredientSchema = new mongoose.Schema({
   quantity: {
     type: Number,
     required: true,
+  },
+  quantityText: {
+    type: String,
+  },
+  needsVerification: {
+    type: Boolean,
+    default: false,
   },
   unit: {
     type: String,
@@ -27,11 +34,12 @@ const menuSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      required: true,
+      required: false,
     },
     price: {
       type: Number,
-      required: true,
+      required: false,
+      default: null,
     },
 
     // Ingredients Array

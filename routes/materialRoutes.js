@@ -18,7 +18,7 @@ router.get("/:id", async (req, res) => {
     const material = [];
 
     booking.menuItems.forEach((menu) => {
-      menu.ingredients.forEach((item) => {
+      menu.ingredients.filter((item) => !item.needsVerification).forEach((item) => {
         material.push({
           dish: menu.dishName,
           category: item.category,
@@ -47,11 +47,18 @@ router.get("/:id", async (req, res) => {
       }
     });
 
-    const finalMaterial = Object.values(mergedMaterial);
+    const formatQuantity = (item) => {
+      const usesGrams = ["gram", "grams", "g"].includes(String(item.unit).trim().toLowerCase());
+      if (usesGrams && item.quantity > 1000) {
+        return { ...item, quantity: item.quantity / 1000, unit: "Kg" };
+      }
+      return item;
+    };
+    const finalMaterial = Object.values(mergedMaterial).map(formatQuantity);
 
     res.json({
       booking,
-      material,
+      material: material.map(formatQuantity),
       summary: finalMaterial,
     });
 
